@@ -1,0 +1,17 @@
+{
+  "name": "mouau-campus-map",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "esbuild src/walk.jsx --bundle --minify --jsx=automatic --outfile=dist/walk.js && tailwindcss -i src/walk.css -o dist/walk.css --minify"
+  },
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "esbuild": "^0.28.2",
+    "tailwindcss": "^4.3.5"
+  }
+}

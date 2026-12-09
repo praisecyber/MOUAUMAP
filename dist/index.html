@@ -1,10 +1,11 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Explore the Michael Okpara University of Agriculture campus in Umudike."><title>MOUAU Campus Map</title><link rel="icon" href="logos/crest.png"><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><link rel="stylesheet" href="style.css?v=restored-6"><script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script defer src="directory.js"></script><script defer src="app.js?v=restored-6"></script></head>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Explore the Michael Okpara University of Agriculture campus in Umudike."><title>MOUAU Campus Map</title><link rel="icon" href="logos/crest.png"><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><link rel="stylesheet" href="style.css?v=walk-1"><script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script defer src="directory.js"></script><script defer src="app.js?v=walk-1"></script><link rel="stylesheet" href="walk.css?v=1"><script defer src="walk.js?v=1"></script></head>
 <body><header><div class="brand"><img class="badge" src="logos/crest.png" alt="MOUAU crest" width="42" height="42"><div><strong>MOUAU Campus Map</strong><small>Umudike, Abia State</small></div></div><a class="university" href="https://mouau.edu.ng/" target="_blank" rel="noopener">University website</a></header>
 <main><aside><p class="label">CAMPUS DIRECTORY</p><h1>Find your way<br>around MOUAU.</h1><p class="intro">Explore Michael Okpara University of Agriculture, Umudike.</p>
 <section class="explore-panel" id="explore-campus" aria-labelledby="explore-title">
 <h2 id="explore-title">Map tools</h2>
 <div class="explore-actions">
+<button id="open-walking" type="button" aria-haspopup="dialog">Walk with directions</button>
 <button id="campus-overview" type="button">Campus overview</button>
 <button id="explore" type="button" aria-haspopup="dialog">Browse by category</button>
 <button id="campus-poster" type="button" aria-haspopup="dialog">Campus poster</button>
@@ -32,4 +33,5 @@
     <p class="poster-location">Umudike, Abia State · Nigeria</p>
   </article>
 </dialog>
+<div id="walking-mode"></div>
 </body></html>

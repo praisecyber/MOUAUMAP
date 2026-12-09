@@ -70,6 +70,13 @@ function show(place, scroll = false) {
     ? 'https://www.google.com/maps/dir/?api=1&destination=' + place.point.join(',')
     : 'https://www.google.com/maps/search/?api=1&query=' + query;
   details.append(close, affiliationImage(place), title, description, link(place.point && !place.approximate ? 'Get directions' : 'Search Google Maps', url), link('Source', place.source));
+  if (place.point && !place.approximate) {
+    const walk = document.createElement('button');
+    walk.type = 'button';
+    walk.textContent = 'Walk here';
+    walk.onclick = () => openWalking(place.name, [place.point[1], place.point[0]]);
+    details.append(walk);
+  }
   details.hidden = false;
   if (place.point) map?.setView(place.point, 18);
   render();
@@ -223,3 +230,40 @@ byId('campus-poster').onclick = () => {
   L.marker(centre, { icon: marker, interactive: false, keyboard: false }).addTo(posterMap);
 };
 printPoster.onclick = () => window.print();
+
+function openWalking(name, point) {
+  document.dispatchEvent(new CustomEvent('walk:open', { detail: { name, point } }));
+}
+
+byId('open-walking').onclick = () => openWalking(places[0].name, [centre[1], centre[0]]);
+let walkingPath;
+document.addEventListener('walk:path', ({ detail }) => {
+  if (!map) return;
+  walkingPath?.remove();
+  walkingPath = detail.length
+    ? L.polyline(detail.map(([lng, lat]) => [lat, lng]), { color: '#0a704f', weight: 6 }).addTo(map)
+    : undefined;
+  if (walkingPath) map.fitBounds(walkingPath.getBounds(), { padding: [32, 32], maxZoom: 18 });
+});
+document.addEventListener('walk:pick', () => {
+  if (!map) {
+    status.textContent = 'The map is unavailable for choosing a pin.';
+    return;
+  }
+  status.textContent = 'Tap the map where you want to walk, or press Escape to cancel.';
+  const panel = byId('map');
+  const cancel = event => {
+    if (event.key !== 'Escape') return;
+    map.off('click', pick);
+    panel.removeEventListener('keydown', cancel);
+    status.textContent = '';
+  };
+  const pick = ({ latlng }) => {
+    panel.removeEventListener('keydown', cancel);
+    status.textContent = '';
+    openWalking('Selected map pin', [latlng.lng, latlng.lat]);
+  };
+  panel.focus();
+  panel.addEventListener('keydown', cancel);
+  map.once('click', pick);
+});
