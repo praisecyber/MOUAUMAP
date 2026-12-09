@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Explore the Michael Okpara University of Agriculture campus in Umudike."><title>MOUAU Campus Map</title><link rel="icon" href="logos/crest.png"><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><link rel="stylesheet" href="style.css?v=restored-6"><script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script defer src="directory.js"></script><script defer src="app.js?v=restored-6"></script></head>
+<body><header><div class="brand"><img class="badge" src="logos/crest.png" alt="MOUAU crest" width="42" height="42"><div><strong>MOUAU Campus Map</strong><small>Umudike, Abia State</small></div></div><a class="university" href="https://mouau.edu.ng/" target="_blank" rel="noopener">University website</a></header>
+<main><aside><p class="label">CAMPUS DIRECTORY</p><h1>Find your way<br>around MOUAU.</h1><p class="intro">Explore Michael Okpara University of Agriculture, Umudike.</p>
+<section class="explore-panel" id="explore-campus" aria-labelledby="explore-title">
+<h2 id="explore-title">Map tools</h2>
+<div class="explore-actions">
+<button id="campus-overview" type="button">Campus overview</button>
+<button id="explore" type="button" aria-haspopup="dialog">Browse by category</button>
+<button id="campus-poster" type="button" aria-haspopup="dialog">Campus poster</button>
+</div></section>
+<label for="search">Find a campus place</label><input type="search" id="search" placeholder="Try library or UniPod" autocomplete="off">
+<div class="filters" aria-label="Filter locations" id="filters"></div><p id="count" aria-live="polite"></p><div id="places"></div></aside>
+<section class="map-panel" aria-label="Campus map"><div id="map"></div><div class="map-top"><button id="reset" type="button">Reset map</button><button id="locate" type="button">My location</button></div><p id="status" role="status"></p><article id="details" hidden></article></section></main>
+<dialog id="map-tools" aria-labelledby="tools-title">
+  <form method="dialog"><button class="tool-close">Close</button></form>
+  <h2 id="tools-title">Explore the campus</h2>
+  <h3>Browse the campus directory</h3>
+  <div class="directory-outline" id="directory-outline"></div>
+</dialog>
+<dialog id="poster-preview" aria-labelledby="poster-title">
+  <div class="poster-actions">
+    <button id="print-poster" type="button" disabled>Print or save PDF</button>
+    <form method="dialog"><button>Close</button></form>
+    <p id="poster-status" role="status"></p>
+  </div>
+  <article class="poster-sheet">
+    <img src="logos/crest.png" alt="" width="66" height="66">
+    <h2 id="poster-title">MOUAU</h2>
+    <p>Michael Okpara University of Agriculture</p>
+    <div id="poster-map" aria-label="Map of Umudike Main Campus"></div>
+    <p class="poster-location">Umudike, Abia State · Nigeria</p>
+  </article>
+</dialog>
+</body></html>
